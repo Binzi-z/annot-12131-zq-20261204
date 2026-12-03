@@ -1,0 +1,8 @@
+.env
+.env.*
+*token*.txt
+*key*.txt
+*.pem
+*.pfx
+coverage/
+output/

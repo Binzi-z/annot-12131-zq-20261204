@@ -1,0 +1,220 @@
+{
+  "cases": [
+    {
+      "name": "per-offset-feasible-joint-impossible",
+      "length": 2,
+      "burst": 1,
+      "blocks": {
+        "x": [
+          0,
+          0
+        ]
+      },
+      "checks": [
+        {
+          "reader": "r",
+          "group": "g",
+          "blocks": [
+            "x"
+          ],
+          "value": [
+            1,
+            0
+          ]
+        },
+        {
+          "reader": "s",
+          "group": "g",
+          "blocks": [
+            "x"
+          ],
+          "value": [
+            0,
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "class": "contradiction",
+        "fixed": {},
+        "ambiguous": []
+      }
+    },
+    {
+      "name": "same-burst-across-different-checks",
+      "length": 3,
+      "burst": 1,
+      "blocks": {
+        "x": [
+          -1,
+          -1,
+          0
+        ],
+        "z": [
+          0,
+          0,
+          0
+        ]
+      },
+      "checks": [
+        {
+          "reader": "r",
+          "group": "g",
+          "blocks": [
+            "z"
+          ],
+          "value": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "reader": "r",
+          "group": "g",
+          "blocks": [
+            "x"
+          ],
+          "value": [
+            8,
+            9,
+            0
+          ]
+        },
+        {
+          "reader": "s",
+          "group": "g",
+          "blocks": [
+            "x"
+          ],
+          "value": [
+            4,
+            9,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "class": "consistent",
+        "fixed": {
+          "x:0": 4,
+          "x:1": 9
+        },
+        "ambiguous": []
+      }
+    },
+    {
+      "name": "either-reader-remains-feasible",
+      "length": 2,
+      "burst": 1,
+      "blocks": {
+        "x": [
+          -1,
+          0
+        ]
+      },
+      "checks": [
+        {
+          "reader": "r",
+          "group": "g",
+          "blocks": [
+            "x"
+          ],
+          "value": [
+            4,
+            0
+          ]
+        },
+        {
+          "reader": "s",
+          "group": "g",
+          "blocks": [
+            "x"
+          ],
+          "value": [
+            9,
+            0
+          ]
+        }
+      ],
+      "expected": {
+        "class": "consistent",
+        "fixed": {},
+        "ambiguous": [
+          "x:0"
+        ]
+      }
+    },
+    {
+      "name": "distant-errors-cannot-fit-burst",
+      "length": 3,
+      "burst": 2,
+      "blocks": {
+        "z": [
+          0,
+          0,
+          0
+        ]
+      },
+      "checks": [
+        {
+          "reader": "r",
+          "group": "g",
+          "blocks": [
+            "z"
+          ],
+          "value": [
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "class": "contradiction",
+        "fixed": {},
+        "ambiguous": []
+      }
+    },
+    {
+      "name": "independent-groups-can-fail-separately",
+      "length": 2,
+      "burst": 1,
+      "blocks": {
+        "z": [
+          0,
+          0
+        ]
+      },
+      "checks": [
+        {
+          "reader": "r",
+          "group": "g1",
+          "blocks": [
+            "z"
+          ],
+          "value": [
+            1,
+            0
+          ]
+        },
+        {
+          "reader": "s",
+          "group": "g2",
+          "blocks": [
+            "z"
+          ],
+          "value": [
+            0,
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "class": "consistent",
+        "fixed": {},
+        "ambiguous": []
+      }
+    }
+  ]
+}
